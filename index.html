@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sistema Anti Ratas Hijueputas</title>
+    <link rel="icon" type="image/png" href="favicon.png" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="hero">
+        <div class="hero-text">
+          <p class="eyebrow">Los 0cupas Loot Logger</p>
+          <h1>Sistema Anti Ratas Hijueputas</h1>
+          <p class="subtext">by StarFront</p>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <span class="stat-label">Items comparados</span>
+            <span class="stat-value" id="stat-items">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Jugadores</span>
+            <span class="stat-value" id="stat-players">0</span>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Faltantes</span>
+            <span class="stat-value" id="stat-missing">0</span>
+          </div>
+        </div>
+      </header>
+
+      <section class="panel uploads">
+        <div class="upload-card">
+          <div class="card-header">
+            <h2>Chest loot (cofre)</h2>
+            <span class="chip">CSV</span>
+          </div>
+          <div class="dropzone" id="chest-drop">
+            <input id="chest-input" type="file" accept=".csv,.txt,text/csv,text/plain" />
+            <div class="dropzone-content">
+              <p class="drop-title">Arrastra y suelta el CSV aqui</p>
+              <p class="drop-sub">o haz clic para elegir archivo</p>
+            </div>
+          </div>
+          <div class="file-status" id="chest-status">Sin archivo cargado</div>
+          <div class="hint">Columnas: Fecha, Jugador, Objeto, Encantamiento, Calidad, Cantidad</div>
+        </div>
+
+        <div class="upload-card">
+          <div class="card-header">
+            <h2>Combat loot</h2>
+            <span class="chip">CSV</span>
+          </div>
+          <div class="dropzone" id="combat-drop">
+            <input id="combat-input" type="file" accept=".csv,text/csv" />
+            <div class="dropzone-content">
+              <p class="drop-title">Arrastra y suelta el CSV aqui</p>
+              <p class="drop-sub">o haz clic para elegir archivo</p>
+            </div>
+          </div>
+          <div class="file-status" id="combat-status">Sin archivo cargado</div>
+          <div class="hint">Columnas: timestamp_utc, looted_by__name, item_id, item_name, quantity</div>
+        </div>
+      </section>
+
+      <section class="panel controls">
+        <div class="filters">
+          <div class="field">
+            <label for="player-filter">Jugador</label>
+            <select id="player-filter">
+              <option value="all">Todos</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="item-filter">Item</label>
+            <input id="item-filter" type="text" placeholder="Buscar item" />
+          </div>
+          <div class="field checkbox">
+            <label for="missing-filter">
+              <input id="missing-filter" type="checkbox" />
+              Mostrar solo faltantes
+            </label>
+          </div>
+        </div>
+        <div class="error-box" id="error-box"></div>
+      </section>
+
+      <section class="panel block-panel">
+        <div class="table-header">
+          <div>
+            <h2>Depositos por jugador</h2>
+            <p class="hint">Verde: depositado completo. Rojo: faltante o no depositado.</p>
+          </div>
+        </div>
+        <div class="block-list" id="block-list">
+          <div class="empty">Carga ambos CSV para ver los depositos.</div>
+        </div>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="table-header">
+          <div>
+            <h2>Comparacion por item</h2>
+            <p class="hint">Ordenado por mayor faltante.</p>
+          </div>
+          <div class="legend">
+            <span class="legend-item"><span class="dot success"></span>Depositado completo</span>
+            <span class="legend-item"><span class="dot danger"></span>Faltante / No depositado</span>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jugador</th>
+                <th>Item</th>
+                <th>Looted</th>
+                <th>Depositado</th>
+                <th>Diferencia</th>
+                <th>Estado</th>
+              </tr>
+            </thead>
+            <tbody id="result-body">
+              <tr>
+                <td colspan="6" class="empty">Carga ambos CSV para ver resultados.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="panel totals-panel">
+        <div class="table-header">
+          <div>
+            <h2>Totales por jugador</h2>
+            <p class="hint">Cumplimiento = depositado / looteado.</p>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Jugador</th>
+                <th>Total looteado</th>
+                <th>Total depositado</th>
+                <th>% cumplimiento</th>
+              </tr>
+            </thead>
+            <tbody id="totals-body">
+              <tr>
+                <td colspan="4" class="empty">Sin datos.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
